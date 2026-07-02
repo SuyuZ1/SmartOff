@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartOff 模块中心 | 智能办公任务入口</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" aria-label="SmartOff workspace navigation">
+      <a class="brand" href="index.html" aria-label="返回 SmartOff 首页">
+        <span class="brand-mark">S</span>
+        <span>SmartOff</span>
+      </a>
+
+      <nav class="site-nav" aria-label="模块中心导航">
+        <a href="workspace.html">模块中心</a>
+        <a href="ppt.html">PPT</a>
+        <a href="showcase.html">交互展示</a>
+        <a href="cad.html">CAD</a>
+        <a href="media.html">海报视频</a>
+        <a href="#interface">接口预留</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="auth-entry" id="auth-open" type="button">登录</button>
+        <a class="header-action" href="index.html">返回首页</a>
+      </div>
+    </header>
+
+    <main class="workspace-page">
+      <section class="workspace-hub-section" id="workspace" aria-labelledby="workspace-title">
+        <div class="workspace-copy">
+          <p class="eyebrow">MODULE CENTER</p>
+          <h1 id="workspace-title">选择一个办公任务</h1>
+          <p>
+            每个能力都进入独立页面，用户只看当前要完成的任务。模块中心负责分流、
+            账号状态和最近记录，后续扩展新任务时可以继续横向增加入口。
+          </p>
+
+          <div class="hub-summary" aria-label="SmartOff 模块概览">
+            <div>
+              <span class="signal-label">已开放模块</span>
+              <strong>PPT / 交互展示 / CAD / 海报视频</strong>
+            </div>
+            <div>
+              <span class="signal-label">扩展方式</span>
+              <strong>独立任务页 + 统一后端代理</strong>
+            </div>
+            <div>
+              <span class="signal-label">交付链路</span>
+              <strong>摘要 / 文件 / 视觉素材 / 长任务</strong>
+            </div>
+          </div>
+        </div>
+
+        <aside class="workspace-rail" aria-label="项目空间">
+          <div class="account-card" id="account-card">
+            <div>
+              <span class="signal-label">当前账号</span>
+              <strong id="account-name">访客模式</strong>
+              <p id="account-copy">登录后会自动保存任务历史和结果摘要。</p>
+            </div>
+            <button class="secondary-action" id="account-card-action" type="button">登录 / 注册</button>
+          </div>
+
+          <div class="wallet-card" id="wallet-card">
+            <div class="wallet-head">
+              <div>
+                <span class="signal-label">账户余额</span>
+                <strong id="wallet-balance">¥0.00</strong>
+              </div>
+              <span class="wallet-provider">支付宝测试</span>
+            </div>
+
+            <form class="wallet-form" id="wallet-form">
+              <label for="recharge-amount">充值金额</label>
+              <div class="amount-grid" aria-label="快捷充值金额">
+                <button type="button" data-amount="10">¥10</button>
+                <button type="button" data-amount="50">¥50</button>
+                <button type="button" data-amount="100">¥100</button>
+              </div>
+              <div class="wallet-input-row">
+                <input id="recharge-amount" name="amountYuan" type="number" min="1" step="0.01" value="10" />
+                <button class="secondary-action" type="submit">测试充值</button>
+              </div>
+              <p id="wallet-message">本地 mock 支付，不会真实扣款。</p>
+            </form>
+
+            <div class="ledger-list" id="wallet-ledger-list">
+              <p>登录后显示充值和消费记录。</p>
+            </div>
+          </div>
+
+          <div class="history-panel" aria-label="任务历史">
+            <div class="history-heading">
+              <div>
+                <span class="signal-label">任务历史</span>
+                <strong>最近记录</strong>
+              </div>
+              <button class="icon-button" id="refresh-history" type="button" aria-label="刷新任务历史">↻</button>
+            </div>
+            <div class="history-list" id="task-history-list">
+              <p>登录后显示最近任务。</p>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section-shell module-center-section" aria-labelledby="module-center-title">
+        <div class="section-heading">
+          <p class="eyebrow">TASK MODULES</p>
+          <h2 id="module-center-title">按任务进入，不在同一个页面里混用</h2>
+          <p>
+            当前先开放四个高频场景；下面的位置先作为后续扩展占位，等你们确定新能力后直接接入。
+          </p>
+        </div>
+
+        <div class="module-launch-grid">
+          <a class="module-launch-card" href="ppt.html">
+            <span class="module-icon" aria-hidden="true">P</span>
+            <span class="module-kicker">PPT Agent</span>
+            <strong>智能演示文稿</strong>
+            <p>生成大纲、逐页文案、图表建议和 PPTX 交付占位。</p>
+            <span class="module-link">进入模块</span>
+          </a>
+
+          <a class="module-launch-card module-launch-card-showcase" href="showcase.html">
+            <span class="module-icon" aria-hidden="true">W</span>
+            <span class="module-kicker">Showcase Agent</span>
+            <strong>交互展示生成</strong>
+            <p>把 PPT brief、产品介绍或商业方案生成可分享的 HTML 网页展示。</p>
+            <span class="module-link">进入模块</span>
+          </a>
+
+          <a class="module-launch-card module-launch-card-alt" href="cad.html">
+            <span class="module-icon" aria-hidden="true">C</span>
+            <span class="module-kicker">CAD Agent</span>
+            <strong>智能 CAD 辅助</strong>
+            <p>整理绘图需求、图层、尺寸标注和 DXF/DWG 自动化占位。</p>
+            <span class="module-link">进入模块</span>
+          </a>
+
+          <a class="module-launch-card module-launch-card-media" href="media.html">
+            <span class="module-icon" aria-hidden="true">M</span>
+            <span class="module-kicker">Media Agent</span>
+            <strong>海报/视频生成</strong>
+            <p>生成海报方向、短视频脚本、关键帧和视觉素材。</p>
+            <span class="module-link">进入模块</span>
+          </a>
+
+          <article class="module-launch-card future-card">
+            <span class="module-icon" aria-hidden="true">T</span>
+            <span class="module-kicker">Coming Next</span>
+            <strong>表格分析</strong>
+            <p>Excel 数据清洗、经营分析和图表生成入口预留。</p>
+            <span class="module-link module-link-muted">待接入</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-shell ops-section" id="account" aria-labelledby="account-title">
+        <div class="section-heading">
+          <p class="eyebrow">PRODUCT SHELL</p>
+          <h2 id="account-title">统一项目空间，任务页独立扩展</h2>
+          <p>
+            账号、历史、下载和接口代理继续共用；每个任务页面只保留当前模块需要的输入和交付区。
+          </p>
+        </div>
+
+        <div class="ops-grid">
+          <article class="ops-card">
+            <span class="ops-index">01</span>
+            <h3>模块中心</h3>
+            <p>负责展示所有任务入口，未来新增模块只需要新增一张入口卡和一个任务页。</p>
+          </article>
+          <article class="ops-card">
+            <span class="ops-index">02</span>
+            <h3>单任务页面</h3>
+            <p>用户进入 PPT、Showcase、CAD 或海报视频后，只看到当前任务的输入、结果和交付按钮。</p>
+          </article>
+          <article class="ops-card">
+            <span class="ops-index">03</span>
+            <h3>统一历史</h3>
+            <p>所有任务都回到同一个账号历史里，方便用户从项目空间找回最近结果。</p>
+          </article>
+          <article class="ops-card ops-card-muted">
+            <span class="ops-index">04</span>
+            <h3>扩展占位</h3>
+            <p>文档、表格、流程自动化等能力已经预留入口风格，后续可以直接接上。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-shell interface-section" id="interface" aria-labelledby="interface-title">
+        <div class="section-heading">
+          <p class="eyebrow">CODEX BRIDGE</p>
+          <h2 id="interface-title">各模块独立页面，共用后端接口</h2>
+          <p>
+            页面分开后，请求仍然统一进本地服务端代理。服务端根据 module 字段决定进入哪条 AI 处理链路。
+          </p>
+        </div>
+
+        <div class="interface-layout">
+          <div class="flow-lane">
+            <div class="flow-step">
+              <span>1</span>
+              <strong>模块中心</strong>
+              <p>用户从工作台选择一个单任务模块。</p>
+            </div>
+            <div class="flow-step">
+              <span>2</span>
+              <strong>独立任务页</strong>
+              <p>当前页面只出现一个任务的输入和交付区。</p>
+            </div>
+            <div class="flow-step">
+              <span>3</span>
+              <strong>服务端代理</strong>
+              <p>统一鉴权、记录任务、封装 Codex 或模型请求。</p>
+            </div>
+            <div class="flow-step">
+              <span>4</span>
+              <strong>项目历史</strong>
+              <p>所有模块结果保存到同一账号历史。</p>
+            </div>
+          </div>
+
+          <pre class="code-block"><code>POST /api/smartoff/task
+{
+  module: "ppt" | "showcase" | "cad" | "poster_video",
+  title: "...",
+  prompt: "...",
+  depth: "balanced",
+  review: "on",
+  engine: "xiaoai:gpt-5.4"
+}
+
+POST /api/smartoff/image
+{
+  assetType: "poster" | "video",
+  prompt: "SmartOff poster or video keyframe..."
+}
+
+GET /api/smartoff/tasks
+GET /api/smartoff/tasks/{id}/download</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>SmartOff</span>
+      <span>智能办公，从可执行输入开始。</span>
+    </footer>
+
+    <div class="auth-modal" id="auth-modal" hidden>
+      <div class="auth-backdrop" data-auth-close></div>
+      <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <button class="auth-close" type="button" data-auth-close>关闭</button>
+        <p class="eyebrow">SMARTOFF ACCOUNT</p>
+        <h2 id="auth-title">登录 SmartOff</h2>
+        <div class="auth-tabs" role="tablist" aria-label="账号操作">
+          <button class="auth-tab active" type="button" data-auth-mode="login">登录</button>
+          <button class="auth-tab" type="button" data-auth-mode="register">注册</button>
+        </div>
+        <form class="auth-form" id="auth-form">
+          <label class="auth-name-field" for="auth-name">
+            <span>名称</span>
+            <input id="auth-name" name="name" type="text" autocomplete="name" />
+          </label>
+          <label for="auth-email">
+            <span>邮箱</span>
+            <input id="auth-email" name="email" type="email" autocomplete="email" required />
+          </label>
+          <label for="auth-password">
+            <span>密码</span>
+            <input id="auth-password" name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <button class="submit-button" type="submit">
+            <span class="button-core">继续</span>
+            <span class="button-pulse" aria-hidden="true"></span>
+          </button>
+          <p class="auth-message" id="auth-message">登录后可在任务台保存历史和下载结果摘要。</p>
+        </form>
+      </section>
+    </div>
+
+    <div class="payment-modal" id="payment-modal" hidden>
+      <div class="auth-backdrop" data-payment-close></div>
+      <section class="auth-dialog payment-dialog" role="dialog" aria-modal="true" aria-labelledby="payment-title">
+        <button class="auth-close" type="button" data-payment-close>关闭</button>
+        <p class="eyebrow">ALIPAY MOCK</p>
+        <h2 id="payment-title">支付宝测试收银台</h2>
+        <div class="payment-summary">
+          <span>订单金额</span>
+          <strong id="payment-amount">¥0.00</strong>
+          <small id="payment-order">等待创建订单</small>
+        </div>
+        <p class="payment-note">
+          这是本地测试支付，不会跳转真实支付宝，也不会扣款。确认后会模拟支付宝异步通知并给账户入账。
+        </p>
+        <div class="payment-actions">
+          <button class="secondary-action" type="button" data-payment-close>取消</button>
+          <button class="submit-button" id="payment-confirm" type="button">
+            <span class="button-core">确认测试支付</span>
+            <span class="button-pulse" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

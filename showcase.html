@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartOff Showcase Agent | 从 prompt 到网页版展示</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-module="showcase">
+    <header class="site-header" aria-label="SmartOff Showcase Agent navigation">
+      <a class="brand" href="index.html" aria-label="返回 SmartOff 首页">
+        <span class="brand-mark">S</span>
+        <span>SmartOff</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Showcase Agent 导航">
+        <a href="workspace.html">模块中心</a>
+        <a href="ppt.html">PPT Agent</a>
+        <a href="showcase.html">Showcase Agent</a>
+        <a href="cad.html">CAD Agent</a>
+        <a href="media.html">Media Agent</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="auth-entry" id="auth-open" type="button">登录</button>
+        <a class="header-action" href="workspace.html">模块中心</a>
+      </div>
+    </header>
+
+    <main class="workspace-page agent-page showcase-page">
+      <section class="agent-shell" aria-labelledby="agent-title">
+        <aside class="agent-sidebar">
+          <div class="agent-id-card showcase-agent-card">
+            <p class="eyebrow">SHOWCASE AGENT</p>
+            <h1 id="agent-title">交互展示生成代理</h1>
+            <p>
+              把 PPT brief、产品介绍或商业方案直接转成可分享的 HTML 展示页，适合客户提案、线上路演和产品发布。
+            </p>
+            <div class="agent-status-grid">
+              <div>
+                <span class="signal-label">目标</span>
+                <strong>Prompt to Web Showcase</strong>
+              </div>
+              <div>
+                <span class="signal-label">输出</span>
+                <strong>页面结构 / 文案 / 交互 / HTML</strong>
+              </div>
+              <div>
+                <span class="signal-label">执行层</span>
+                <strong>Codex Codegen Ready</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="agent-step-list">
+            <div>
+              <span>01</span>
+              <strong>提炼展示叙事</strong>
+              <p>识别受众、目标、转化路径和核心卖点。</p>
+            </div>
+            <div>
+              <span>02</span>
+              <strong>规划页面系统</strong>
+              <p>生成首屏、内容区块、视觉层级和响应式布局。</p>
+            </div>
+            <div>
+              <span>03</span>
+              <strong>生成网页初稿</strong>
+              <p>未来交给 Codex 输出 HTML/CSS/JS，并在线预览。</p>
+            </div>
+          </div>
+
+          <div class="history-panel compact-history" aria-label="Showcase 任务历史">
+            <div class="history-heading">
+              <div>
+                <span class="signal-label">最近任务</span>
+                <strong>项目空间</strong>
+              </div>
+              <button class="icon-button" id="refresh-history" type="button" aria-label="刷新任务历史">↻</button>
+            </div>
+            <div class="history-list" id="task-history-list">
+              <p>登录后显示最近任务。</p>
+            </div>
+          </div>
+        </aside>
+
+        <section class="agent-console" aria-label="Showcase Agent 工作台">
+          <div class="agent-console-header">
+            <div>
+              <p class="eyebrow">WEB SHOWCASE COMMAND</p>
+              <h2>把你的内容变成可分享网页展示</h2>
+            </div>
+            <span class="agent-badge showcase-badge">WEB</span>
+          </div>
+
+          <form class="task-form agent-form" id="task-form" data-module="showcase">
+            <input type="hidden" name="module" value="showcase" />
+
+            <label for="task-title">任务名称</label>
+            <input id="task-title" name="title" type="text" autocomplete="off" value="SmartOff 产品发布网页版展示" />
+
+            <label for="task-prompt">一句话需求 / 展示 brief</label>
+            <textarea id="task-prompt" name="prompt" rows="9">请帮我生成一个可分享的 HTML 网页版展示稿，用于介绍 SmartOff 智能办公平台。需要包含首屏、能力模块、工作流、典型场景、价值总结和行动入口，整体风格要高级、有科技感、适合给客户或投资人在线查看。请直接输出页面信息架构、各区块文案、交互建议、响应式布局和 Codex 可执行的 HTML/CSS/JS 生成计划。</textarea>
+
+            <div class="option-grid agent-option-grid" aria-label="Showcase 参数">
+              <label class="field-compact" for="showcase-scene">
+                <span>展示场景</span>
+                <select id="showcase-scene" name="showcaseScene">
+                  <option value="产品发布" selected>产品发布</option>
+                  <option value="客户提案">客户提案</option>
+                  <option value="投资路演">投资路演</option>
+                  <option value="项目汇报">项目汇报</option>
+                </select>
+              </label>
+              <label class="field-compact" for="showcase-format">
+                <span>网页形态</span>
+                <select id="showcase-format" name="webFormat">
+                  <option value="单页滚动展示" selected>单页滚动展示</option>
+                  <option value="分屏演示页面">分屏演示页面</option>
+                  <option value="微型官网">微型官网</option>
+                  <option value="可点击路演稿">可点击路演稿</option>
+                </select>
+              </label>
+              <label class="field-compact" for="showcase-style">
+                <span>视觉气质</span>
+                <select id="showcase-style" name="visualStyle">
+                  <option value="高级科技感" selected>高级科技感</option>
+                  <option value="企业级 SaaS">企业级 SaaS</option>
+                  <option value="沉浸式发布会">沉浸式发布会</option>
+                  <option value="克制咨询风">克制咨询风</option>
+                </select>
+              </label>
+            </div>
+
+            <label for="task-files">内容素材</label>
+            <div class="upload-zone">
+              <input id="task-files" name="files" type="file" multiple accept=".ppt,.pptx,.pdf,.doc,.docx,.png,.jpg,.jpeg,.csv,.xlsx" />
+              <span>上传 PPT、方案文档、品牌素材或数据表</span>
+            </div>
+            <div class="attachment-list" id="attachment-list" aria-live="polite"></div>
+
+            <div class="option-grid" aria-label="任务参数">
+              <label class="field-compact" for="output-depth">
+                <span>生成深度</span>
+                <select id="output-depth" name="depth">
+                  <option value="fast">快速页面结构</option>
+                  <option value="balanced" selected>完整网页初稿</option>
+                  <option value="deep">深度交互方案</option>
+                </select>
+              </label>
+              <label class="field-compact" for="review-mode">
+                <span>人工复核</span>
+                <select id="review-mode" name="review">
+                  <option value="on" selected>开启</option>
+                  <option value="off">关闭</option>
+                </select>
+              </label>
+              <label class="field-compact" for="ai-engine">
+                <span>AI 引擎</span>
+                <select id="ai-engine" name="engine">
+                  <option value="rightcode:codex" selected>Codex</option>
+                  <option value="xiaoai:gpt-5.5">GPT-5.5</option>
+                  <option value="xiaoai:gpt-5.4">GPT-5.4</option>
+                </select>
+              </label>
+            </div>
+
+            <button class="submit-button" type="submit">
+              <span class="button-core">生成网页展示初稿</span>
+              <span class="button-pulse" aria-hidden="true"></span>
+            </button>
+          </form>
+
+          <div class="result-panel agent-result" aria-live="polite">
+            <div class="result-header">
+              <span class="status-dot" aria-hidden="true"></span>
+              <strong id="result-status">等待输入</strong>
+            </div>
+            <pre id="result-output">把展示目标、受众和内容素材告诉 Showcase Agent。这里会返回网页版展示稿的信息架构、页面区块、交互建议和 HTML 生成计划。</pre>
+            <div class="result-actions" aria-label="Showcase 结果操作">
+              <a class="secondary-action" id="result-download" href="#" hidden>下载结果摘要</a>
+              <button class="secondary-action" type="button" disabled>预览 HTML</button>
+              <button class="secondary-action" type="button" disabled>下载网页包</button>
+              <button class="secondary-action" type="button" disabled>生成分享链接</button>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>SmartOff Showcase Agent</span>
+      <span>从 prompt 到可分享 HTML 展示。</span>
+    </footer>
+
+    <div class="auth-modal" id="auth-modal" hidden>
+      <div class="auth-backdrop" data-auth-close></div>
+      <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <button class="auth-close" type="button" data-auth-close>关闭</button>
+        <p class="eyebrow">SMARTOFF ACCOUNT</p>
+        <h2 id="auth-title">登录 SmartOff</h2>
+        <div class="auth-tabs" role="tablist" aria-label="账号操作">
+          <button class="auth-tab active" type="button" data-auth-mode="login">登录</button>
+          <button class="auth-tab" type="button" data-auth-mode="register">注册</button>
+        </div>
+        <form class="auth-form" id="auth-form">
+          <label class="auth-name-field" for="auth-name">
+            <span>名称</span>
+            <input id="auth-name" name="name" type="text" autocomplete="name" />
+          </label>
+          <label for="auth-email">
+            <span>邮箱</span>
+            <input id="auth-email" name="email" type="email" autocomplete="email" required />
+          </label>
+          <label for="auth-password">
+            <span>密码</span>
+            <input id="auth-password" name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <button class="submit-button" type="submit">
+            <span class="button-core">继续</span>
+            <span class="button-pulse" aria-hidden="true"></span>
+          </button>
+          <p class="auth-message" id="auth-message">登录后可在任务台保存历史和下载结果摘要。</p>
+        </form>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

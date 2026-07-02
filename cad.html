@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartOff CAD Agent | 从 prompt 到制图初稿</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-module="cad">
+    <header class="site-header" aria-label="SmartOff CAD Agent navigation">
+      <a class="brand" href="index.html" aria-label="返回 SmartOff 首页">
+        <span class="brand-mark">S</span>
+        <span>SmartOff</span>
+      </a>
+
+      <nav class="site-nav" aria-label="CAD Agent 导航">
+        <a href="workspace.html">模块中心</a>
+        <a href="ppt.html">PPT Agent</a>
+        <a href="showcase.html">Showcase Agent</a>
+        <a href="cad.html">CAD Agent</a>
+        <a href="media.html">Media Agent</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="auth-entry" id="auth-open" type="button">登录</button>
+        <a class="header-action" href="workspace.html">模块中心</a>
+      </div>
+    </header>
+
+    <main class="workspace-page agent-page">
+      <section class="agent-shell" aria-labelledby="agent-title">
+        <aside class="agent-sidebar">
+          <div class="agent-id-card cad-agent-card">
+            <p class="eyebrow">CAD AGENT</p>
+            <h1 id="agent-title">CAD 制图生成代理</h1>
+            <p>
+              把空间、尺寸、对象和约束整理成可执行制图方案，输出图层、对象清单、标注逻辑和脚本化方向。
+            </p>
+            <div class="agent-status-grid">
+              <div>
+                <span class="signal-label">目标</span>
+                <strong>Prompt to Drawing Draft</strong>
+              </div>
+              <div>
+                <span class="signal-label">输出</span>
+                <strong>图层 / 尺寸 / 对象 / DXF/DWG</strong>
+              </div>
+              <div>
+                <span class="signal-label">处理层</span>
+                <strong>Codex Ready</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="agent-step-list">
+            <div>
+              <span>01</span>
+              <strong>解析约束</strong>
+              <p>识别空间边界、比例、对象和制图标准。</p>
+            </div>
+            <div>
+              <span>02</span>
+              <strong>生成结构</strong>
+              <p>输出图层、坐标逻辑、标注和对象清单。</p>
+            </div>
+            <div>
+              <span>03</span>
+              <strong>脚本化交付</strong>
+              <p>为 DXF/DWG 生成或 CAD 自动化留出结构。</p>
+            </div>
+          </div>
+
+          <div class="history-panel compact-history" aria-label="CAD 任务历史">
+            <div class="history-heading">
+              <div>
+                <span class="signal-label">最近任务</span>
+                <strong>项目空间</strong>
+              </div>
+              <button class="icon-button" id="refresh-history" type="button" aria-label="刷新任务历史">↻</button>
+            </div>
+            <div class="history-list" id="task-history-list">
+              <p>登录后显示最近任务。</p>
+            </div>
+          </div>
+        </aside>
+
+        <section class="agent-console" aria-label="CAD Agent 工作台">
+          <div class="agent-console-header">
+            <div>
+              <p class="eyebrow">DRAWING COMMAND</p>
+              <h2>把制图需求交给 CAD Agent</h2>
+            </div>
+            <span class="agent-badge cad-badge">CAD</span>
+          </div>
+
+          <form class="task-form agent-form" id="task-form" data-module="cad">
+            <input type="hidden" name="module" value="cad" />
+
+            <label for="task-title">任务名称</label>
+            <input id="task-title" name="title" type="text" autocomplete="off" value="智能会议室平面布局图" />
+
+            <label for="task-prompt">一句话需求 / 制图 brief</label>
+            <textarea id="task-prompt" name="prompt" rows="9">请帮我整理一份 CAD 绘图需求，空间约 12m x 8m，需要会议桌、显示屏、摄像头、声学墙面、走线和尺寸标注。请直接输出可执行的图层规划、对象清单、关键尺寸、绘图步骤和后续可转 DXF/DWG 自动化脚本的结构描述。</textarea>
+
+            <div class="option-grid agent-option-grid" aria-label="CAD 参数">
+              <label class="field-compact" for="cad-type">
+                <span>图纸类型</span>
+                <select id="cad-type" name="drawingType">
+                  <option value="室内平面图" selected>室内平面图</option>
+                  <option value="零件图">零件图</option>
+                  <option value="设备布置图">设备布置图</option>
+                  <option value="弱电走线图">弱电走线图</option>
+                </select>
+              </label>
+              <label class="field-compact" for="cad-scale">
+                <span>比例 / 单位</span>
+                <select id="cad-scale" name="scale">
+                  <option value="毫米 / 1:50" selected>毫米 / 1:50</option>
+                  <option value="毫米 / 1:100">毫米 / 1:100</option>
+                  <option value="米 / 概念方案">米 / 概念方案</option>
+                  <option value="由 Agent 判断">由 Agent 判断</option>
+                </select>
+              </label>
+              <label class="field-compact" for="cad-standard">
+                <span>制图标准</span>
+                <select id="cad-standard" name="standard">
+                  <option value="工程制图常规标准" selected>工程制图常规标准</option>
+                  <option value="建筑室内表达">建筑室内表达</option>
+                  <option value="制造零件表达">制造零件表达</option>
+                  <option value="快速概念草图">快速概念草图</option>
+                </select>
+              </label>
+            </div>
+
+            <label for="task-files">参考资料</label>
+            <div class="upload-zone">
+              <input id="task-files" name="files" type="file" multiple accept=".pdf,.dxf,.dwg,.png,.jpg,.jpeg,.xlsx,.csv" />
+              <span>上传旧图纸、现场草图、尺寸表或参考图片</span>
+            </div>
+            <div class="attachment-list" id="attachment-list" aria-live="polite"></div>
+
+            <div class="option-grid" aria-label="任务参数">
+              <label class="field-compact" for="output-depth">
+                <span>生成深度</span>
+                <select id="output-depth" name="depth">
+                  <option value="fast">快速拆解</option>
+                  <option value="balanced" selected>完整绘图方案</option>
+                  <option value="deep">深度校核方案</option>
+                </select>
+              </label>
+              <label class="field-compact" for="review-mode">
+                <span>人工复核</span>
+                <select id="review-mode" name="review">
+                  <option value="on" selected>开启</option>
+                  <option value="off">关闭</option>
+                </select>
+              </label>
+              <label class="field-compact" for="ai-engine">
+                <span>AI 引擎</span>
+                <select id="ai-engine" name="engine">
+                  <option value="rightcode:codex" selected>Codex</option>
+                  <option value="xiaoai:gpt-5.4">GPT-5.4</option>
+                  <option value="xiaoai:gpt-5.5">GPT-5.5</option>
+                </select>
+              </label>
+            </div>
+
+            <button class="submit-button" type="submit">
+              <span class="button-core">生成 CAD 初稿</span>
+              <span class="button-pulse" aria-hidden="true"></span>
+            </button>
+          </form>
+
+          <div class="result-panel agent-result" aria-live="polite">
+            <div class="result-header">
+              <span class="status-dot" aria-hidden="true"></span>
+              <strong id="result-status">等待输入</strong>
+            </div>
+            <pre id="result-output">把空间、尺寸、对象和制图约束告诉 CAD Agent。这里会返回图层、对象清单、标注逻辑和自动化脚本方向。</pre>
+            <div class="result-actions" aria-label="CAD 结果操作">
+              <a class="secondary-action" id="result-download" href="#" hidden>下载结果摘要</a>
+              <button class="secondary-action" type="button" disabled>导出 DXF</button>
+              <button class="secondary-action" type="button" disabled>导出 DWG</button>
+              <button class="secondary-action" type="button" disabled>生成 CAD 脚本</button>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>SmartOff CAD Agent</span>
+      <span>从 prompt 到制图初稿。</span>
+    </footer>
+
+    <div class="auth-modal" id="auth-modal" hidden>
+      <div class="auth-backdrop" data-auth-close></div>
+      <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <button class="auth-close" type="button" data-auth-close>关闭</button>
+        <p class="eyebrow">SMARTOFF ACCOUNT</p>
+        <h2 id="auth-title">登录 SmartOff</h2>
+        <div class="auth-tabs" role="tablist" aria-label="账号操作">
+          <button class="auth-tab active" type="button" data-auth-mode="login">登录</button>
+          <button class="auth-tab" type="button" data-auth-mode="register">注册</button>
+        </div>
+        <form class="auth-form" id="auth-form">
+          <label class="auth-name-field" for="auth-name">
+            <span>名称</span>
+            <input id="auth-name" name="name" type="text" autocomplete="name" />
+          </label>
+          <label for="auth-email">
+            <span>邮箱</span>
+            <input id="auth-email" name="email" type="email" autocomplete="email" required />
+          </label>
+          <label for="auth-password">
+            <span>密码</span>
+            <input id="auth-password" name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <button class="submit-button" type="submit">
+            <span class="button-core">继续</span>
+            <span class="button-pulse" aria-hidden="true"></span>
+          </button>
+          <p class="auth-message" id="auth-message">登录后可在任务台保存历史和下载结果摘要。</p>
+        </form>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

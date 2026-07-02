@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartOff Media Agent | 海报与视频初稿生成</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-module="poster_video">
+    <header class="site-header" aria-label="SmartOff Media Agent navigation">
+      <a class="brand" href="index.html" aria-label="返回 SmartOff 首页">
+        <span class="brand-mark">S</span>
+        <span>SmartOff</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Media Agent 导航">
+        <a href="workspace.html">模块中心</a>
+        <a href="ppt.html">PPT Agent</a>
+        <a href="showcase.html">Showcase Agent</a>
+        <a href="cad.html">CAD Agent</a>
+        <a href="media.html">Media Agent</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="auth-entry" id="auth-open" type="button">登录</button>
+        <a class="header-action" href="workspace.html">模块中心</a>
+      </div>
+    </header>
+
+    <main class="workspace-page agent-page">
+      <section class="agent-shell" aria-labelledby="agent-title">
+        <aside class="agent-sidebar">
+          <div class="agent-id-card media-agent-card">
+            <p class="eyebrow">MEDIA AGENT</p>
+            <h1 id="agent-title">海报/视频生成代理</h1>
+            <p>
+              从营销目标出发，生成海报主视觉、宣传文案、短视频脚本、分镜和 GPT-image-2 关键帧提示词。
+            </p>
+            <div class="agent-status-grid">
+              <div>
+                <span class="signal-label">目标</span>
+                <strong>Prompt to Campaign Draft</strong>
+              </div>
+              <div>
+                <span class="signal-label">输出</span>
+                <strong>海报 / 脚本 / 分镜 / PNG / MP4</strong>
+              </div>
+              <div>
+                <span class="signal-label">视觉层</span>
+                <strong>GPT-image-2 Ready</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="agent-step-list">
+            <div>
+              <span>01</span>
+              <strong>提炼创意</strong>
+              <p>识别主题、受众、卖点和情绪方向。</p>
+            </div>
+            <div>
+              <span>02</span>
+              <strong>生成分镜</strong>
+              <p>输出海报构图、视频镜头和关键帧。</p>
+            </div>
+            <div>
+              <span>03</span>
+              <strong>产出素材</strong>
+              <p>把关键帧提示词交给图像生成链路。</p>
+            </div>
+          </div>
+
+          <div class="history-panel compact-history" aria-label="Media 任务历史">
+            <div class="history-heading">
+              <div>
+                <span class="signal-label">最近任务</span>
+                <strong>项目空间</strong>
+              </div>
+              <button class="icon-button" id="refresh-history" type="button" aria-label="刷新任务历史">↻</button>
+            </div>
+            <div class="history-list" id="task-history-list">
+              <p>登录后显示最近任务。</p>
+            </div>
+          </div>
+        </aside>
+
+        <section class="agent-console" aria-label="Media Agent 工作台">
+          <div class="agent-console-header">
+            <div>
+              <p class="eyebrow">CAMPAIGN COMMAND</p>
+              <h2>把传播需求交给 Media Agent</h2>
+            </div>
+            <span class="agent-badge media-badge">MEDIA</span>
+          </div>
+
+          <form class="task-form agent-form" id="task-form" data-module="poster_video">
+            <input type="hidden" name="module" value="poster_video" />
+
+            <label for="task-title">任务名称</label>
+            <input id="task-title" name="title" type="text" autocomplete="off" value="SmartOff 产品发布海报与短视频" />
+
+            <label for="task-prompt">一句话需求 / 创意 brief</label>
+            <textarea id="task-prompt" name="prompt" rows="9">请帮我生成一个海报/短视频创意方案，主题是 SmartOff 智能办公平台发布，目标受众是企业管理者和办公效率团队。请直接输出海报主视觉方向、宣传文案、15 秒短视频脚本、镜头分镜、关键帧提示词和可交给 GPT-image-2 的图像生成 prompt。</textarea>
+
+            <div class="option-grid agent-option-grid" aria-label="Media 参数">
+              <label class="field-compact" for="media-channel">
+                <span>投放场景</span>
+                <select id="media-channel" name="channel">
+                  <option value="官网首屏 / 发布海报" selected>官网首屏 / 发布海报</option>
+                  <option value="社媒海报">社媒海报</option>
+                  <option value="短视频广告">短视频广告</option>
+                  <option value="线下活动屏幕">线下活动屏幕</option>
+                </select>
+              </label>
+              <label class="field-compact" for="media-format">
+                <span>初稿类型</span>
+                <select id="media-format" name="assetPlan">
+                  <option value="海报 + 15 秒视频" selected>海报 + 15 秒视频</option>
+                  <option value="只生成海报">只生成海报</option>
+                  <option value="只生成视频分镜">只生成视频分镜</option>
+                  <option value="多平台素材包">多平台素材包</option>
+                </select>
+              </label>
+              <label class="field-compact" for="media-style">
+                <span>视觉风格</span>
+                <select id="media-style" name="visualStyle">
+                  <option value="高级科技感" selected>高级科技感</option>
+                  <option value="未来办公空间">未来办公空间</option>
+                  <option value="明亮产品发布">明亮产品发布</option>
+                  <option value="深色赛博界面">深色赛博界面</option>
+                </select>
+              </label>
+            </div>
+
+            <label for="task-files">参考素材</label>
+            <div class="upload-zone">
+              <input id="task-files" name="files" type="file" multiple accept=".png,.jpg,.jpeg,.mp4,.mov,.pdf,.ppt,.pptx" />
+              <span>上传品牌素材、参考图、旧海报或视频片段</span>
+            </div>
+            <div class="attachment-list" id="attachment-list" aria-live="polite"></div>
+
+            <div class="option-grid" aria-label="任务参数">
+              <label class="field-compact" for="output-depth">
+                <span>生成深度</span>
+                <select id="output-depth" name="depth">
+                  <option value="fast">快速创意</option>
+                  <option value="balanced" selected>完整初稿</option>
+                  <option value="deep">深度 campaign</option>
+                </select>
+              </label>
+              <label class="field-compact" for="review-mode">
+                <span>人工复核</span>
+                <select id="review-mode" name="review">
+                  <option value="on" selected>开启</option>
+                  <option value="off">关闭</option>
+                </select>
+              </label>
+              <label class="field-compact" for="ai-engine">
+                <span>AI 引擎</span>
+                <select id="ai-engine" name="engine">
+                  <option value="xiaoai:gpt-5.4" selected>GPT-5.4</option>
+                  <option value="xiaoai:gpt-5.5">GPT-5.5</option>
+                  <option value="rightcode:codex">Codex</option>
+                </select>
+              </label>
+            </div>
+
+            <button class="submit-button" type="submit">
+              <span class="button-core">生成传播初稿</span>
+              <span class="button-pulse" aria-hidden="true"></span>
+            </button>
+          </form>
+
+          <div class="result-panel agent-result" aria-live="polite">
+            <div class="result-header">
+              <span class="status-dot" aria-hidden="true"></span>
+              <strong id="result-status">等待输入</strong>
+            </div>
+            <pre id="result-output">把主题、画面风格和投放场景告诉 Media Agent。这里会返回海报方向、视频脚本、关键帧提示词和素材生成计划。</pre>
+            <div class="result-actions" aria-label="Media 结果操作">
+              <a class="secondary-action" id="result-download" href="#" hidden>下载结果摘要</a>
+              <button class="secondary-action" type="button" disabled>导出素材包</button>
+              <button class="secondary-action" type="button" disabled>生成 MP4</button>
+              <button class="secondary-action" type="button" disabled>继续改稿</button>
+            </div>
+          </div>
+
+          <div class="image-lab agent-image-lab" id="image-lab">
+            <form class="image-form" id="image-form">
+              <label class="field-compact" for="asset-type">
+                <span>视觉生成类型</span>
+                <select id="asset-type" name="assetType">
+                  <option value="poster" selected>海报 / 封面</option>
+                  <option value="video">视频关键帧 / 分镜</option>
+                </select>
+              </label>
+              <label for="image-prompt">GPT-image-2 视觉提示词</label>
+              <textarea id="image-prompt" name="prompt" rows="4">生成一张 SmartOff 智能办公平台的发布海报，包含 PPT 演示面板、CAD 图纸线框和中央 AI 处理核心，风格高级、清晰、适合作为官网或产品发布封面。</textarea>
+              <button class="submit-button" type="submit">
+                <span class="button-core">生成视觉素材</span>
+                <span class="button-pulse" aria-hidden="true"></span>
+              </button>
+            </form>
+
+            <div class="image-result" aria-live="polite">
+              <div class="result-header">
+                <span class="status-dot image-status-dot" aria-hidden="true"></span>
+                <strong id="image-status">等待生成</strong>
+              </div>
+              <p id="image-output">
+                如果本机已经配置 IMAGE2_SCRIPT 和 RIGHT_CODES_API_KEY，这里会返回海报或视频关键帧。
+              </p>
+              <img id="generated-image" alt="GPT-image-2 生成结果预览" hidden />
+              <div class="result-actions" aria-label="视觉素材操作">
+                <a class="secondary-action" id="image-download" href="#" hidden>下载生成记录</a>
+                <button class="secondary-action" type="button" disabled>生成视频成片</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>SmartOff Media Agent</span>
+      <span>从 prompt 到传播初稿。</span>
+    </footer>
+
+    <div class="auth-modal" id="auth-modal" hidden>
+      <div class="auth-backdrop" data-auth-close></div>
+      <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <button class="auth-close" type="button" data-auth-close>关闭</button>
+        <p class="eyebrow">SMARTOFF ACCOUNT</p>
+        <h2 id="auth-title">登录 SmartOff</h2>
+        <div class="auth-tabs" role="tablist" aria-label="账号操作">
+          <button class="auth-tab active" type="button" data-auth-mode="login">登录</button>
+          <button class="auth-tab" type="button" data-auth-mode="register">注册</button>
+        </div>
+        <form class="auth-form" id="auth-form">
+          <label class="auth-name-field" for="auth-name">
+            <span>名称</span>
+            <input id="auth-name" name="name" type="text" autocomplete="name" />
+          </label>
+          <label for="auth-email">
+            <span>邮箱</span>
+            <input id="auth-email" name="email" type="email" autocomplete="email" required />
+          </label>
+          <label for="auth-password">
+            <span>密码</span>
+            <input id="auth-password" name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <button class="submit-button" type="submit">
+            <span class="button-core">继续</span>
+            <span class="button-pulse" aria-hidden="true"></span>
+          </button>
+          <p class="auth-message" id="auth-message">登录后可在任务台保存历史和下载结果摘要。</p>
+        </form>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

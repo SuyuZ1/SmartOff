@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartOff | 智能办公生成平台</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" aria-label="SmartOff navigation">
+      <a class="brand" href="index.html" aria-label="SmartOff 首页">
+        <span class="brand-mark">S</span>
+        <span>SmartOff</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#modules">能力模块</a>
+        <a href="#flow">工作流</a>
+        <a href="workspace.html">模块中心</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="auth-entry" id="auth-open" type="button">登录</button>
+        <a class="header-action" href="workspace.html">开始试用</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero-section" aria-labelledby="hero-title">
+        <img
+          class="hero-image"
+          src="assets/hero-smartoff.png"
+          alt="SmartOff 智能办公中枢界面，包含演示文稿和 CAD 图纸面板"
+        />
+        <div class="hero-shade" aria-hidden="true"></div>
+        <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-motion" aria-hidden="true">
+          <span class="motion-line motion-line-a"></span>
+          <span class="motion-line motion-line-b"></span>
+          <span class="motion-line motion-line-c"></span>
+          <span class="motion-ring"></span>
+        </div>
+
+        <div class="hero-content">
+          <div class="hero-copy">
+            <p class="eyebrow">AI OFFICE WORKFLOW</p>
+            <h1 id="hero-title">SmartOff</h1>
+            <p class="hero-lede">
+              面向智能办公的生成式工作台，把用户输入转成可执行任务，覆盖
+              PPT、交互展示、CAD 和海报/视频生成。
+            </p>
+
+            <div class="hero-actions" aria-label="主要操作">
+              <a class="primary-button" href="workspace.html">进入模块中心</a>
+              <a class="ghost-button" href="showcase.html">试用 Showcase Agent</a>
+            </div>
+          </div>
+
+          <aside class="signal-panel" aria-label="平台状态概览">
+            <div class="signal-row">
+              <span class="signal-label">任务路由</span>
+              <strong>PPT / 交互展示 / CAD / 海报视频</strong>
+            </div>
+            <div class="signal-row">
+              <span class="signal-label">AI 处理层</span>
+              <strong>后端代理已预留</strong>
+            </div>
+            <div class="signal-row">
+              <span class="signal-label">反馈方式</span>
+              <strong>文本结果 / 文件草稿 / 视觉素材</strong>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="metrics-strip" aria-label="SmartOff 产品目标">
+        <div>
+          <span>01</span>
+          <strong>输入即任务</strong>
+        </div>
+        <div>
+          <span>02</span>
+          <strong>自动拆解需求</strong>
+        </div>
+        <div>
+          <span>03</span>
+          <strong>生成可交付草稿</strong>
+        </div>
+        <div>
+          <span>04</span>
+          <strong>保留人工复核</strong>
+        </div>
+      </section>
+
+      <section class="section-shell" id="modules" aria-labelledby="modules-title">
+        <div class="section-heading">
+          <p class="eyebrow">CORE MODULES</p>
+          <h2 id="modules-title">四个办公高频 Agent 先跑通</h2>
+          <p>
+            当前版本把产品焦点收在 PPT、交互展示、CAD 和海报/视频生成上：
+            表达交付、网页展示、工程制图、视觉传播都能进入独立 Agent。
+          </p>
+        </div>
+
+        <div class="module-grid">
+          <a class="module-card" href="ppt.html">
+            <div class="module-icon" aria-hidden="true">P</div>
+            <p class="module-kicker">PPT Agent</p>
+            <h3>智能演示文稿</h3>
+            <p>
+              输入主题、受众、页数和风格，输出大纲、页面结构、文案和设计建议。
+            </p>
+            <ul>
+              <li>商业汇报和路演框架</li>
+              <li>章节结构与页面标题</li>
+              <li>图表、配色和版式建议</li>
+            </ul>
+          </a>
+
+          <a class="module-card module-card-showcase" href="showcase.html">
+            <div class="module-icon" aria-hidden="true">W</div>
+            <p class="module-kicker">Showcase Agent</p>
+            <h3>交互展示生成</h3>
+            <p>
+              输入产品介绍、汇报主题或 PPT brief，输出可分享的 HTML 网页展示方案。
+            </p>
+            <ul>
+              <li>网页展示信息架构</li>
+              <li>首屏、模块、案例和 CTA 文案</li>
+              <li>为 Codex 生成 HTML/CSS/JS 预留</li>
+            </ul>
+          </a>
+
+          <a class="module-card module-card-alt" href="cad.html">
+            <div class="module-icon" aria-hidden="true">C</div>
+            <p class="module-kicker">CAD Agent</p>
+            <h3>智能 CAD 辅助</h3>
+            <p>
+              输入图纸需求、尺寸约束和对象类型，返回制图步骤、结构建议和可转脚本描述。
+            </p>
+            <ul>
+              <li>平面图和零件图任务拆解</li>
+              <li>尺寸、图层和标注建议</li>
+              <li>为后续 CAD 自动化预留输出</li>
+            </ul>
+          </a>
+
+          <a class="module-card module-card-media" href="media.html">
+            <div class="module-icon" aria-hidden="true">M</div>
+            <p class="module-kicker">Media Agent</p>
+            <h3>海报/视频生成</h3>
+            <p>
+              输入主题、场景、文案方向和视觉风格，输出海报方案、视频脚本和关键帧提示词。
+            </p>
+            <ul>
+              <li>活动海报和封面视觉草图</li>
+              <li>短视频脚本与镜头分镜</li>
+              <li>对接 GPT-image-2 生成视觉素材</li>
+            </ul>
+          </a>
+        </div>
+      </section>
+
+      <section class="section-shell flow-section" id="flow" aria-labelledby="flow-title">
+        <div class="section-heading">
+          <p class="eyebrow">TASK FLOW</p>
+          <h2 id="flow-title">从一句需求到可交付草稿</h2>
+          <p>
+            首页只展示产品路径，真正的输入和生成体验已经放到独立任务台页面。
+            用户先进入模块中心，再选择一个强力 Agent 处理单一任务。
+          </p>
+        </div>
+
+        <div class="flow-lane home-flow">
+          <div class="flow-step">
+            <span>1</span>
+            <strong>进入模块中心</strong>
+            <p>所有 Agent 作为独立入口展示，未来扩展新任务不会挤在一页。</p>
+          </div>
+          <div class="flow-step">
+            <span>2</span>
+            <strong>选择 Agent</strong>
+            <p>PPT、Showcase、CAD 或 Media Agent 都进入自己的专属工作台。</p>
+          </div>
+          <div class="flow-step">
+            <span>3</span>
+            <strong>Prompt 到初稿</strong>
+            <p>用户输入目标，Agent 输出可继续制作的结构化初稿。</p>
+          </div>
+          <div class="flow-step">
+            <span>4</span>
+            <strong>返回结果</strong>
+            <p>先展示摘要，后续可接 PPTX、DXF、DWG、海报图和视频素材。</p>
+          </div>
+        </div>
+
+        <div class="section-action">
+          <a class="primary-button" href="workspace.html">打开模块中心</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>SmartOff</span>
+      <span>智能办公，从可执行输入开始。</span>
+    </footer>
+
+    <div class="auth-modal" id="auth-modal" hidden>
+      <div class="auth-backdrop" data-auth-close></div>
+      <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <button class="auth-close" type="button" data-auth-close>关闭</button>
+        <p class="eyebrow">SMARTOFF ACCOUNT</p>
+        <h2 id="auth-title">登录 SmartOff</h2>
+        <div class="auth-tabs" role="tablist" aria-label="账号操作">
+          <button class="auth-tab active" type="button" data-auth-mode="login">登录</button>
+          <button class="auth-tab" type="button" data-auth-mode="register">注册</button>
+        </div>
+        <form class="auth-form" id="auth-form">
+          <label class="auth-name-field" for="auth-name">
+            <span>名称</span>
+            <input id="auth-name" name="name" type="text" autocomplete="name" />
+          </label>
+          <label for="auth-email">
+            <span>邮箱</span>
+            <input id="auth-email" name="email" type="email" autocomplete="email" required />
+          </label>
+          <label for="auth-password">
+            <span>密码</span>
+            <input id="auth-password" name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <button class="submit-button" type="submit">
+            <span class="button-core">继续</span>
+            <span class="button-pulse" aria-hidden="true"></span>
+          </button>
+          <p class="auth-message" id="auth-message">登录后可在任务台保存历史和下载结果摘要。</p>
+        </form>
+      </section>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

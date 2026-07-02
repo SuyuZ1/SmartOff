@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartOff PPT Agent | 从 prompt 到演示初稿</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-module="ppt">
+    <header class="site-header" aria-label="SmartOff PPT Agent navigation">
+      <a class="brand" href="index.html" aria-label="返回 SmartOff 首页">
+        <span class="brand-mark">S</span>
+        <span>SmartOff</span>
+      </a>
+
+      <nav class="site-nav" aria-label="PPT Agent 导航">
+        <a href="workspace.html">模块中心</a>
+        <a href="ppt.html">PPT Agent</a>
+        <a href="showcase.html">Showcase Agent</a>
+        <a href="cad.html">CAD Agent</a>
+        <a href="media.html">Media Agent</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="auth-entry" id="auth-open" type="button">登录</button>
+        <a class="header-action" href="workspace.html">模块中心</a>
+      </div>
+    </header>
+
+    <main class="workspace-page agent-page">
+      <section class="agent-shell" aria-labelledby="agent-title">
+        <aside class="agent-sidebar">
+          <div class="agent-id-card">
+            <p class="eyebrow">PPT AGENT</p>
+            <h1 id="agent-title">演示文稿生成代理</h1>
+            <p>
+              从一句需求开始，自动拆成汇报逻辑、页面结构、逐页文案、图表建议和 PPTX 交付计划。
+            </p>
+            <div class="agent-status-grid">
+              <div>
+                <span class="signal-label">目标</span>
+                <strong>Prompt to Deck Draft</strong>
+              </div>
+              <div>
+                <span class="signal-label">输出</span>
+                <strong>大纲 / 页面文案 / 图表 / PPTX</strong>
+              </div>
+              <div>
+                <span class="signal-label">处理层</span>
+                <strong>GPT-5.4 / GPT-5.5 / Codex</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="agent-step-list">
+            <div>
+              <span>01</span>
+              <strong>理解场景</strong>
+              <p>识别受众、目的、语气和关键结论。</p>
+            </div>
+            <div>
+              <span>02</span>
+              <strong>组织叙事</strong>
+              <p>形成章节、页面节奏和信息优先级。</p>
+            </div>
+            <div>
+              <span>03</span>
+              <strong>生成初稿</strong>
+              <p>输出逐页标题、正文、图表和视觉建议。</p>
+            </div>
+          </div>
+
+          <div class="history-panel compact-history" aria-label="PPT 任务历史">
+            <div class="history-heading">
+              <div>
+                <span class="signal-label">最近任务</span>
+                <strong>项目空间</strong>
+              </div>
+              <button class="icon-button" id="refresh-history" type="button" aria-label="刷新任务历史">↻</button>
+            </div>
+            <div class="history-list" id="task-history-list">
+              <p>登录后显示最近任务。</p>
+            </div>
+          </div>
+        </aside>
+
+        <section class="agent-console" aria-label="PPT Agent 工作台">
+          <div class="agent-console-header">
+            <div>
+              <p class="eyebrow">DECK COMMAND</p>
+              <h2>把你的汇报需求交给 PPT Agent</h2>
+            </div>
+            <span class="agent-badge">PPT</span>
+          </div>
+
+          <form class="task-form agent-form" id="task-form" data-module="ppt">
+            <input type="hidden" name="module" value="ppt" />
+
+            <label for="task-title">任务名称</label>
+            <input id="task-title" name="title" type="text" autocomplete="off" value="新能源公司年度经营汇报" />
+
+            <label for="task-prompt">一句话需求 / 完整 brief</label>
+            <textarea id="task-prompt" name="prompt" rows="9">请帮我生成一份 12 页左右的 PPT，面向董事会汇报，内容包括市场增长、产品路线、财务摘要和下一阶段计划，风格要专业、有科技感。请直接给出可进入制作的页面结构、每页标题、核心文案、图表建议和视觉风格。</textarea>
+
+            <div class="option-grid agent-option-grid" aria-label="PPT 参数">
+              <label class="field-compact" for="ppt-audience">
+                <span>汇报对象</span>
+                <select id="ppt-audience" name="audience">
+                  <option value="董事会 / 高管" selected>董事会 / 高管</option>
+                  <option value="客户 / 甲方">客户 / 甲方</option>
+                  <option value="投资人">投资人</option>
+                  <option value="内部团队">内部团队</option>
+                </select>
+              </label>
+              <label class="field-compact" for="ppt-pages">
+                <span>页数目标</span>
+                <select id="ppt-pages" name="pageCount">
+                  <option value="8 页">8 页</option>
+                  <option value="12 页" selected>12 页</option>
+                  <option value="20 页">20 页</option>
+                  <option value="由 Agent 判断">由 Agent 判断</option>
+                </select>
+              </label>
+              <label class="field-compact" for="ppt-style">
+                <span>视觉风格</span>
+                <select id="ppt-style" name="visualStyle">
+                  <option value="科技感商务" selected>科技感商务</option>
+                  <option value="极简咨询风">极简咨询风</option>
+                  <option value="发布会风格">发布会风格</option>
+                  <option value="沉稳财务风">沉稳财务风</option>
+                </select>
+              </label>
+            </div>
+
+            <label for="task-files">参考素材</label>
+            <div class="upload-zone">
+              <input id="task-files" name="files" type="file" multiple accept=".ppt,.pptx,.pdf,.xlsx,.csv,.png,.jpg,.jpeg" />
+              <span>上传旧 PPT、报告、数据表或品牌素材</span>
+            </div>
+            <div class="attachment-list" id="attachment-list" aria-live="polite"></div>
+
+            <div class="option-grid" aria-label="任务参数">
+              <label class="field-compact" for="output-depth">
+                <span>生成深度</span>
+                <select id="output-depth" name="depth">
+                  <option value="fast">快速大纲</option>
+                  <option value="balanced" selected>完整初稿</option>
+                  <option value="deep">深度策划</option>
+                </select>
+              </label>
+              <label class="field-compact" for="review-mode">
+                <span>人工复核</span>
+                <select id="review-mode" name="review">
+                  <option value="on" selected>开启</option>
+                  <option value="off">关闭</option>
+                </select>
+              </label>
+              <label class="field-compact" for="ai-engine">
+                <span>AI 引擎</span>
+                <select id="ai-engine" name="engine">
+                  <option value="xiaoai:gpt-5.4" selected>GPT-5.4</option>
+                  <option value="xiaoai:gpt-5.5">GPT-5.5</option>
+                  <option value="rightcode:codex">Codex</option>
+                </select>
+              </label>
+            </div>
+
+            <button class="submit-button" type="submit">
+              <span class="button-core">生成 PPT 初稿</span>
+              <span class="button-pulse" aria-hidden="true"></span>
+            </button>
+          </form>
+
+          <div class="result-panel agent-result" aria-live="polite">
+            <div class="result-header">
+              <span class="status-dot" aria-hidden="true"></span>
+              <strong id="result-status">等待输入</strong>
+            </div>
+            <pre id="result-output">把演示目标、受众和素材告诉 PPT Agent。这里会返回可直接进入 PPT 初稿制作的结构、页面文案和交付清单。</pre>
+            <div class="result-actions" aria-label="PPT 结果操作">
+              <a class="secondary-action" id="result-download" href="#" hidden>下载结果摘要</a>
+              <button class="secondary-action" type="button" disabled>导出 PPTX</button>
+              <a class="secondary-action" href="showcase.html">生成网页版展示</a>
+              <button class="secondary-action" type="button" disabled>生成主题模板</button>
+              <button class="secondary-action" type="button" disabled>继续润色</button>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>SmartOff PPT Agent</span>
+      <span>从 prompt 到演示初稿。</span>
+    </footer>
+
+    <div class="auth-modal" id="auth-modal" hidden>
+      <div class="auth-backdrop" data-auth-close></div>
+      <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <button class="auth-close" type="button" data-auth-close>关闭</button>
+        <p class="eyebrow">SMARTOFF ACCOUNT</p>
+        <h2 id="auth-title">登录 SmartOff</h2>
+        <div class="auth-tabs" role="tablist" aria-label="账号操作">
+          <button class="auth-tab active" type="button" data-auth-mode="login">登录</button>
+          <button class="auth-tab" type="button" data-auth-mode="register">注册</button>
+        </div>
+        <form class="auth-form" id="auth-form">
+          <label class="auth-name-field" for="auth-name">
+            <span>名称</span>
+            <input id="auth-name" name="name" type="text" autocomplete="name" />
+          </label>
+          <label for="auth-email">
+            <span>邮箱</span>
+            <input id="auth-email" name="email" type="email" autocomplete="email" required />
+          </label>
+          <label for="auth-password">
+            <span>密码</span>
+            <input id="auth-password" name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <button class="submit-button" type="submit">
+            <span class="button-core">继续</span>
+            <span class="button-pulse" aria-hidden="true"></span>
+          </button>
+          <p class="auth-message" id="auth-message">登录后可在任务台保存历史和下载结果摘要。</p>
+        </form>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
